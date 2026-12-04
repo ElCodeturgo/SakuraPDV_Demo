@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b1532"/>
+      <stop offset="55%" stop-color="#2a1224"/>
+      <stop offset="100%" stop-color="#1c0a18"/>
+    </linearGradient>
+    <radialGradient id="glowGrad" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.32"/>
+      <stop offset="70%" stop-color="#c81d77" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#2a1224" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="petalGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#fff0f7"/>
+      <stop offset="45%" stop-color="#fbcfe8"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f9a8d4"/>
+      <stop offset="100%" stop-color="#c81d77"/>
+    </linearGradient>
+    <g id="sakura-petal">
+      <path d="M0,-28 C-28,-54 -66,-126 -30,-174 C-16,-192 -5,-190 0,-166 C5,-190 16,-192 30,-174 C66,-126 28,-54 0,-28 Z"
+            fill="url(#petalGrad)" stroke="#b8186c" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M0,-44 L0,-116 M-8,-52 L-22,-104 M8,-52 L22,-104"
+            stroke="#c81d77" stroke-width="3.2" stroke-linecap="round" opacity="0.55"/>
+    </g>
+  </defs>
+
+  <!-- Rounded Android launcher tile -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+  <circle cx="256" cy="248" r="220" fill="url(#glowGrad)"/>
+  <rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="url(#ringGrad)" stroke-width="4" opacity="0.45"/>
+
+  <!-- 5-petal notched Sakura blossom -->
+  <g transform="translate(256, 264)">
+    <use href="#sakura-petal" transform="rotate(0)"/>
+    <use href="#sakura-petal" transform="rotate(72)"/>
+    <use href="#sakura-petal" transform="rotate(144)"/>
+    <use href="#sakura-petal" transform="rotate(216)"/>
+    <use href="#sakura-petal" transform="rotate(288)"/>
+
+    <!-- Center core & stamens -->
+    <circle cx="0" cy="0" r="26" fill="#be185d"/>
+    <circle cx="0" cy="0" r="16" fill="#fdf2f7"/>
+    <g stroke="#9d174d" stroke-width="3.2" stroke-linecap="round">
+      <line x1="0" y1="0" x2="0" y2="-44"/>
+      <line x1="0" y1="0" x2="42" y2="-14"/>
+      <line x1="0" y1="0" x2="26" y2="36"/>
+      <line x1="0" y1="0" x2="-26" y2="36"/>
+      <line x1="0" y1="0" x2="-42" y2="-14"/>
+    </g>
+    <g fill="#f472b6" stroke="#9d174d" stroke-width="2">
+      <circle cx="0" cy="-46" r="5.5"/>
+      <circle cx="44" cy="-15" r="5.5"/>
+      <circle cx="27" cy="38" r="5.5"/>
+      <circle cx="-27" cy="38" r="5.5"/>
+      <circle cx="-44" cy="-15" r="5.5"/>
+    </g>
+    <circle cx="0" cy="0" r="9" fill="#c81d77"/>
+  </g>
+</svg>

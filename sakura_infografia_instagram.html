@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sakura — Infografía Instagram (1080×1350)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #1f1221;
+    }
+
+    .font-sakura {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Exact 4:5 Instagram Post Canvas (scaled smoothly to fit viewport) */
+    .ig-post {
+      width: 540px;
+      height: 675px;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(244, 114, 182, 0.25) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(217, 70, 239, 0.18) 0%, transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(236, 72, 153, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 15% 88%, rgba(249, 168, 212, 0.35) 0%, transparent 45%),
+        linear-gradient(165deg, #fff5f9 0%, #fce7f3 48%, #fdf2f8 100%);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(219, 39, 119, 0.22);
+      box-shadow: 0 10px 24px rgba(157, 23, 77, 0.08);
+    }
+
+    .fuchsia-badge {
+      background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+      box-shadow: 0 6px 14px rgba(190, 24, 93, 0.28);
+    }
+
+    .fuchsia-pill {
+      background: linear-gradient(90deg, #be185d 0%, #db2777 50%, #d946ef 100%);
+      box-shadow: 0 6px 16px rgba(190, 24, 93, 0.3);
+    }
+
+    @media (max-width: 580px) {
+      .ig-scale-wrap {
+        transform: scale(0.65);
+        transform-origin: top center;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center py-6 px-3 text-stone-900">
+
+  <!-- Toolbar -->
+  <div class="mb-4 flex flex-wrap items-center justify-center gap-2.5 text-xs">
+    <span class="px-3 py-1.5 rounded-full bg-white/10 text-pink-200 border border-pink-400/30 font-semibold">
+      📱 Formato Post Instagram 4:5 (1080 × 1350 px)
+    </span>
+    <button onclick="downloadHighResPng()" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-pink-500 to-fuchsia-600 hover:from-pink-600 hover:to-fuchsia-700 text-white font-bold shadow-lg transition-all cursor-pointer">
+      📥 Descargar PNG Alta Resolución (1080×1350)
+    </button>
+  </div>
+
+  <!-- Instagram Post Preview -->
+  <div class="ig-scale-wrap">
+    <article id="sakura-post" class="ig-post rounded-3xl p-6 flex flex-col justify-between select-none">
+
+      <!-- Decorative Sakura Petals & Blossoms (Top Left & Top Right) -->
+      <svg class="absolute -top-2 -left-2 w-36 h-36 pointer-events-none opacity-90" viewBox="0 0 180 180" fill="none">
+        <path d="M-10,10 C35,35 72,28 110,6" stroke="#831843" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+        <path d="M24,25 C38,52 54,68 78,76" stroke="#831843" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+        <!-- Flower 1 -->
+        <g transform="translate(36,34) scale(0.95)">
+          <ellipse cx="0" cy="-12" rx="6" ry="11" fill="#f9a8d4" stroke="#db2777" stroke-width="0.6"/>
+          <ellipse cx="11" cy="-4" rx="6" ry="11" transform="rotate(72 11 -4)" fill="#fbcfe8" stroke="#db2777" stroke-width="0.6"/>
+          <ellipse cx="7" cy="10" rx="6" ry="11" transform="rotate(144 7 10)" fill="#f9a8d4" stroke="#db2777" stroke-width="0.6"/>
+          <ellipse cx="-7" cy="10" rx="6" ry="11" transform="rotate(216 -7 10)" fill="#fbcfe8" stroke="#db2777" stroke-width="0.6"/>
+          <ellipse cx="-11" cy="-4" rx="6" ry="11" transform="rotate(288 -11 -4)" fill="#f9a8d4" stroke="#db2777" stroke-width="0.6"/>
+          <circle cx="0" cy="0" r="3.5" fill="#be185d"/>
+        </g>
+        <!-- Flower 2 -->
+        <g transform="translate(82,18) scale(0.7)">
+          <ellipse cx="0" cy="-12" rx="6" ry="11" fill="#fbcfe8" stroke="#db2777" stroke-width="0.6"/>
+          <ellipse cx="11" cy="-4" rx="6" ry="11" transform="rotate(72 11 -4)" fill="#f9a8d4" stroke="#db2777" stroke-width="0.6"/>
+          <ellipse cx="7" cy="10" rx="6" ry="11" transform="rotate(144 7 10)" fill="#fbcfe8" stroke="#db2777" stroke-width="0.6"/>
+          <ellipse cx="-7" cy="10" rx="6" ry="11" transform="rotate(216 -7 10)" fill="#f9a8d4" stroke="#db2777" stroke-width="0.6"/>
+          <ellipse cx="-11" cy="-4" rx="6" ry="11" transform="rotate(288 -11 -4)" fill="#fbcfe8" stroke="#db2777" stroke-width="0.6"/>
+          <circle cx="0" cy="0" r="3.5" fill="#db2777"/>
+        </g>
+        <!-- Loose petals -->
+        <ellipse cx="64" cy="68" rx="4.5" ry="9" transform="rotate(35 64 68)" fill="#f472b6" opacity="0.55"/>
+        <ellipse cx="22" cy="96" rx="4" ry="8" transform="rotate(-25 22 96)" fill="#f9a8d4" opacity="0.7"/>
+      </svg>
+
+      <svg class="absolute -top-2 -right-2 w-36 h-36 pointer-events-none opacity-90 -scale-x-100" viewBox="0 0 180 180" fill="none">
+        <path d="M-10,12 C38,38 75,28 112,8" stroke="#831843" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+        <g transform="translate(40,34) scale(0.9)">
+          <ellipse cx="0" cy="-12" rx="6" ry="11" fill="#f9a8d4" stroke="#db2777" stroke-width="0.6"/>
+          <ellipse cx="11" cy="-4" rx="6" ry="11" transform="rotate(72 11 -4)" fill="#fbcfe8" stroke="#db2777" stroke-width="0.6"/>
+          <ellipse cx="7" cy="10" rx="6" ry="11" transform="rotate(144 7 10)" fill="#f9a8d4" stroke="#db2777" stroke-width="0.6"/>
+          <ellipse cx="-7" cy="10" rx="6" ry="11" transform="rotate(216 -7 10)" fill="#fbcfe8" stroke="#db2777" stroke-width="0.6"/>
+          <ellipse cx="-11" cy="-4" rx="6" ry="11" transform="rotate(288 -11 -4)" fill="#f9a8d4" stroke="#db2777" stroke-width="0.6"/>
+          <circle cx="0" cy="0" r="3.5" fill="#be185d"/>
+        </g>
+        <ellipse cx="86" cy="54" rx="4" ry="8" transform="rotate(-40 86 54)" fill="#f472b6" opacity="0.5"/>
+      </svg>
+
+      <!-- Header -->
+      <header class="relative z-10 text-center pt-1">
+        <div class="inline-block fuchsia-pill text-white text-[10px] font-extrabold tracking-[0.14em] uppercase px-4 py-1.5 rounded-full">
+          GESTIÓN PARA SHOWROOMS & CAFETERÍAS
+        </div>
+
+        <div class="flex items-center justify-center gap-2.5 mt-3">
+          <!-- Sakura Emblem -->
+          <svg class="w-11 h-11 drop-shadow-sm" viewBox="0 0 64 64" fill="none">
+            <g transform="translate(32,32)">
+              <path d="M0,-4 C-9,-12 -10,-26 0,-29 C10,-26 9,-12 0,-4Z" fill="#fbcfe8" stroke="#db2777" stroke-width="1.3"/>
+              <path d="M0,-4 C-9,-12 -10,-26 0,-29 C10,-26 9,-12 0,-4Z" transform="rotate(72)" fill="#f9a8d4" stroke="#db2777" stroke-width="1.3"/>
+              <path d="M0,-4 C-9,-12 -10,-26 0,-29 C10,-26 9,-12 0,-4Z" transform="rotate(144)" fill="#fbcfe8" stroke="#db2777" stroke-width="1.3"/>
+              <path d="M0,-4 C-9,-12 -10,-26 0,-29 C10,-26 9,-12 0,-4Z" transform="rotate(216)" fill="#f9a8d4" stroke="#db2777" stroke-width="1.3"/>
+              <path d="M0,-4 C-9,-12 -10,-26 0,-29 C10,-26 9,-12 0,-4Z" transform="rotate(288)" fill="#fbcfe8" stroke="#db2777" stroke-width="1.3"/>
+              <circle cx="0" cy="0" r="5" fill="#be185d"/>
+              <circle cx="0" cy="0" r="2.2" fill="#fde68a"/>
+            </g>
+          </svg>
+          <h1 class="font-sakura text-[48px] leading-none font-bold tracking-wider text-[#2d0a27]">
+            SAKURA
+          </h1>
+        </div>
+
+        <p class="text-[13px] font-semibold text-[#4a154b] mt-2 leading-snug max-w-[400px] mx-auto">
+          Centraliza tu cafetería y todas las marcas de tu showroom en un solo lugar
+        </p>
+      </header>
+
+      <!-- 2x2 Feature Cards Grid -->
+      <section class="relative z-10 grid grid-cols-2 gap-3.5 my-3 flex-1">
+
+        <!-- Card 1 -->
+        <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2.5 mb-3">
+              <div class="w-11 h-11 rounded-xl fuchsia-badge flex items-center justify-center text-white text-xl shrink-0">
+                🛒
+              </div>
+              <h2 class="font-extrabold text-[14px] leading-tight text-[#2d0a27]">
+                Punto de Venta (PDV)
+              </h2>
+            </div>
+            <ul class="space-y-2 text-[11.5px] font-medium text-[#3b1535] leading-snug">
+              <li class="flex items-start gap-1.5"><span class="text-fuchsia-600 font-bold">•</span><span>Cafetería y Showroom unidos</span></li>
+              <li class="flex items-start gap-1.5"><span class="text-fuchsia-600 font-bold">•</span><span>Cobro en efectivo, tarjeta y SPEI</span></li>
+              <li class="flex items-start gap-1.5"><span class="text-fuchsia-600 font-bold">•</span><span>Tickets y corte de caja diario</span></li>
+              <li class="flex items-start gap-1.5"><span class="text-fuchsia-600 font-bold">•</span><span>Descuento de stock al instante</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2.5 mb-3">
+              <div class="w-11 h-11 rounded-xl fuchsia-badge flex items-center justify-center text-white text-xl shrink-0">
+                🏪
+              </div>
+              <h2 class="font-extrabold text-[14px] leading-tight text-[#2d0a27]">
+                Control de Showroom
+              </h2>
+            </div>
+            <ul class="space-y-2 text-[11.5px] font-medium text-[#3b1535] leading-snug">
+              <li class="flex items-start gap-1.5"><span class="text-fuchsia-600 font-bold">•</span><span>Alta de marcas con ID SKU único</span></li>
+              <li class="flex items-start gap-1.5"><span class="text-fuchsia-600 font-bold">•</span><span>Control de rentas y adelantos</span></li>
+              <li class="flex items-start gap-1.5"><span class="text-fuchsia-600 font-bold">•</span><span>Política de apartado y % anticipo</span></li>
+              <li class="flex items-start gap-1.5"><span class="text-fuchsia-600 font-bold">•</span><span>Liquidaciones automáticas</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2.5 mb-3">
+              <div class="w-11 h-11 rounded-xl fuchsia-badge flex items-center justify-center text-white text-xl shrink-0">
+                📱
+              </div>
+              <h2 class="font-extrabold text-[14px] leading-tight text-[#2d0a27]">
+                Portal Móvil Emprendedoras
+              </h2>
+            </div>
+            <ul class="space-y-2 text-[11.5px] font-medium text-[#3b1535] leading-snug">
+              <li class="flex items-start gap-1.5"><span class="text-fuchsia-600 font-bold">•</span><span>Acceso individual desde celular</span></li>
+              <li class="flex items-start gap-1.5"><span class="text-fuchsia-600 font-bold">•</span><span>Ventas e inventario en tiempo real</span></li>
+              <li class="flex items-start gap-1.5"><span class="text-fuchsia-600 font-bold">•</span><span>Reabastecimientos y retiros</span></li>
+              <li class="flex items-start gap-1.5"><span class="text-fuchsia-600 font-bold">•</span><span>Cambio de precios al momento</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2.5 mb-3">
+              <div class="w-11 h-11 rounded-xl fuchsia-badge flex items-center justify-center text-white text-xl shrink-0">
+                🏷️
+              </div>
+              <h2 class="font-extrabold text-[14px] leading-tight text-[#2d0a27]">
+                Apartados y Ofertas
+              </h2>
+            </div>
+            <ul class="space-y-2 text-[11.5px] font-medium text-[#3b1535] leading-snug">
+              <li class="flex items-start gap-1.5"><span class="text-fuchsia-600 font-bold">•</span><span>Apartados con anticipo y ticket global</span></li>
+              <li class="flex items-start gap-1.5"><span class="text-fuchsia-600 font-bold">•</span><span>Cobro del saldo restante en caja</span></li>
+              <li class="flex items-start gap-1.5"><span class="text-fuchsia-600 font-bold">•</span><span>Ofertas %, NxM y Mayoreo</span></li>
+              <li class="flex items-start gap-1.5"><span class="text-fuchsia-600 font-bold">•</span><span>Descuento al más económico</span></li>
+            </ul>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Bottom Banner -->
+      <footer class="relative z-10 text-center">
+        <div class="fuchsia-pill text-white text-[11px] font-bold py-2.5 px-4 rounded-full tracking-wide">
+          ✨ Diseñada para emprendedoras • Todo sincronizado en tiempo real ✨
+        </div>
+      </footer>
+
+    </article>
+  </div>
+
+  <!-- Hidden High-Res Canvas Exporter (1080x1350 exact Instagram 4:5) -->
+  <canvas id="export-canvas" width="1080" height="1350" class="hidden"></canvas>
+
+  <script>
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawSakuraFlower(ctx, cx, cy, scale) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+      for (let i = 0; i < 5; i++) {
+        ctx.save();
+        ctx.rotate((i * 72 * Math.PI) / 180);
+        ctx.beginPath();
+        ctx.moveTo(0, -4);
+        ctx.bezierCurveTo(-12, -14, -14, -32, 0, -36);
+        ctx.bezierCurveTo(14, -32, 12, -14, 0, -4);
+        ctx.fillStyle = i % 2 === 0 ? '#fbcfe8' : '#f9a8d4';
+        ctx.fill();
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = '#db2777';
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, 7, 0, Math.PI * 2);
+      ctx.fillStyle = '#be185d';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(0, 0, 3, 0, Math.PI * 2);
+      ctx.fillStyle = '#fde68a';
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function downloadHighResPng() {
+      const c = document.getElementById('export-canvas');
+      const ctx = c.getContext('2d');
+      const W = 1080, H = 1350;
+
+      // Background gradient
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#fff5f9');
+      bg.addColorStop(0.5, '#fce7f3');
+      bg.addColorStop(1, '#fdf2f8');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Soft pink radial glows
+      [
+        [140, 140, 420, 'rgba(244,114,182,0.22)'],
+        [940, 160, 400, 'rgba(217,70,239,0.16)'],
+        [900, 1200, 460, 'rgba(236,72,153,0.18)'],
+        [160, 1180, 440, 'rgba(249,168,212,0.32)']
+      ].forEach(([x, y, r, col]) => {
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, col);
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+      });
+
+      // Decorative corner sakura flowers
+      drawSakuraFlower(ctx, 72, 74, 1.35);
+      drawSakuraFlower(ctx, 165, 42, 0.85);
+      drawSakuraFlower(ctx, 1004, 78, 1.3);
+      drawSakuraFlower(ctx, 916, 44, 0.8);
+      drawSakuraFlower(ctx, 74, 1280, 1.1);
+      drawSakuraFlower(ctx, 1006, 1265, 1.0);
+
+      // Top Pill
+      const pillGrad = ctx.createLinearGradient(240, 66, 840, 66);
+      pillGrad.addColorStop(0, '#be185d');
+      pillGrad.addColorStop(0.5, '#db2777');
+      pillGrad.addColorStop(1, '#d946ef');
+      drawRoundRect(ctx, 250, 60, 580, 54, 27);
+      ctx.fillStyle = pillGrad;
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 21px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('GESTIÓN PARA SHOWROOMS & CAFETERÍAS', W / 2, 95);
+
+      // Sakura Emblem + Title
+      drawSakuraFlower(ctx, 326, 200, 1.45);
+      ctx.fillStyle = '#2d0a27';
+      ctx.font = '700 106px Georgia, serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('SAKURA', 385, 236);
+
+      // Subtitle
+      ctx.fillStyle = '#4a154b';
+      ctx.font = '600 28px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Centraliza tu cafetería y todas las marcas', W / 2, 304);
+      ctx.fillText('de tu showroom en un solo lugar', W / 2, 342);
+
+      // 4 Cards
+      const cards = [
+        {
+          icon: '🛒', title: ['Punto de', 'Venta (PDV)'],
+          bullets: ['Cafetería y Showroom unidos', 'Cobro en efectivo, tarjeta y SPEI', 'Tickets y corte de caja diario', 'Descuento de stock al instante']
+        },
+        {
+          icon: '🏪', title: ['Control de', 'Showroom'],
+          bullets: ['Alta de marcas con ID SKU único', 'Control de rentas y adelantos', 'Política de apartado y % anticipo', 'Liquidaciones automáticas']
+        },
+        {
+          icon: '📱', title: ['Portal Móvil', 'Emprendedoras'],
+          bullets: ['Acceso individual desde celular', 'Ventas e inventario en tiempo real', 'Reabastecimientos y retiros', 'Cambio de precios al momento']
+        },
+        {
+          icon: '🏷️', title: ['Apartados', 'y Ofertas'],
+          bullets: ['Apartados con anticipo y ticket global', 'Cobro del saldo restante en caja', 'Ofertas %, NxM y Mayoreo', 'Descuento al más económico']
+        }
+      ];
+
+      const cardW = 468, cardH = 382, gap = 36;
+      const startX = (W - (cardW * 2 + gap)) / 2;
+      const startY = 396;
+
+      cards.forEach((card, i) => {
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        const x = startX + col * (cardW + gap);
+        const y = startY + row * (cardH + gap);
+
+        // Card Shadow + Fill
+        ctx.save();
+        ctx.shadowColor = 'rgba(157, 23, 77, 0.12)';
+        ctx.shadowBlur = 28;
+        ctx.shadowOffsetY = 12;
+        drawRoundRect(ctx, x, y, cardW, cardH, 32);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+        ctx.fill();
+        ctx.restore();
+
+        drawRoundRect(ctx, x, y, cardW, cardH, 32);
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = 'rgba(219, 39, 119, 0.25)';
+        ctx.stroke();
+
+        // Icon Badge
+        const iconGrad = ctx.createLinearGradient(x + 32, y + 32, x + 122, y + 122);
+        iconGrad.addColorStop(0, '#ec4899');
+        iconGrad.addColorStop(1, '#be185d');
+        drawRoundRect(ctx, x + 32, y + 32, 92, 92, 22);
+        ctx.fillStyle = iconGrad;
+        ctx.fill();
+
+        ctx.font = '44px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(card.icon, x + 78, y + 94);
+
+        // Card Title
+        ctx.fillStyle = '#2d0a27';
+        ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(card.title[0], x + 144, y + 72);
+        ctx.fillText(card.title[1], x + 144, y + 108);
+
+        // Bullets
+        ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+        card.bullets.forEach((b, bi) => {
+          const by = y + 178 + bi * 48;
+          ctx.fillStyle = '#d946ef';
+          ctx.fillText('•', x + 34, by);
+          ctx.fillStyle = '#3b1535';
+          ctx.fillText(b, x + 56, by);
+        });
+      });
+
+      // Bottom Footer Pill
+      drawRoundRect(ctx, 74, 1236, 932, 62, 31);
+      ctx.fillStyle = pillGrad;
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('✨ Diseñada para emprendedoras • Todo sincronizado en tiempo real ✨', W / 2, 1275);
+
+      const link = document.createElement('a');
+      link.download = 'Sakura_Infografia_Instagram_1080x1350.png';
+      link.href = c.toDataURL('image/png');
+      link.click();
+    }
+  </script>
+</body>
+</html>
