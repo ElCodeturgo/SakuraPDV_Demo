@@ -55,17 +55,19 @@
     ::-webkit-scrollbar-thumb:hover { background: #c81d77; }
 
     @media print {
-      body * { visibility: hidden; }
-      .print-active, .print-active * { visibility: visible; }
-      .print-active {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        margin: 0;
-        padding: 10px;
-        background: white;
-        color: black;
+      @page {
+        size: 80mm auto;
+        margin: 0mm;
+      }
+      html, body {
+        width: 80mm !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        overflow: visible !important;
       }
     }
   </style>
@@ -660,7 +662,7 @@
             <h1 class="font-display text-2xl font-bold text-[#2a1224]">Corte de Caja Diario (Arqueo)</h1>
             <p class="text-xs text-stone-500">Conciliación de turno, métodos de cobro y separación Cafetería vs Showroom.</p>
           </div>
-          <button onclick="window.print()" class="min-h-[40px] px-4 py-2 bg-[#2a1224] hover:bg-[#3b1532] text-white text-xs font-bold rounded-xl shadow">🖨️ Imprimir Comprobante</button>
+          <button onclick="printCashCloseout80mm()" class="min-h-[40px] px-4 py-2 bg-[#2a1224] hover:bg-[#3b1532] text-white text-xs font-bold rounded-xl shadow">🖨️ Imprimir Corte 80mm</button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
@@ -1313,7 +1315,7 @@
         </div>
       </div>
       <div class="p-3 bg-pink-50 border-t border-pink-200 flex gap-2 shrink-0">
-        <button onclick="printTicketContainer('print-area')" class="flex-1 py-2.5 bg-[#2a1224] text-white rounded-xl text-xs font-bold">🖨️ Imprimir</button>
+        <button onclick="printTicketContainer('print-area')" class="flex-1 py-2.5 bg-[#2a1224] text-white rounded-xl text-xs font-bold">🖨️ Imprimir 80mm</button>
         <button onclick="closeTicketModal()" class="flex-1 py-2.5 bg-[#c81d77] text-white rounded-xl text-xs font-bold">Nueva Venta</button>
       </div>
     </div>
@@ -1764,7 +1766,7 @@
         </p>
       </div>
       <div class="p-3 bg-pink-50 border-t border-pink-200 flex gap-2 shrink-0">
-        <button onclick="printTicketContainer('print-layaway-area')" class="flex-1 py-2.5 bg-[#2a1224] text-white rounded-xl text-xs font-bold">🖨️ Imprimir</button>
+        <button onclick="printTicketContainer('print-layaway-area')" class="flex-1 py-2.5 bg-[#2a1224] text-white rounded-xl text-xs font-bold">🖨️ Imprimir 80mm</button>
         <button onclick="closeLayawayTicketModal()" class="flex-1 py-2.5 bg-purple-700 text-white rounded-xl text-xs font-bold">Listo</button>
       </div>
     </div>
@@ -2049,14 +2051,193 @@
       return today >= offer.startDate && today <= offer.endDate;
     }
 
+    // ----------------------------------------------------
+    // IMPRESIÓN TÉRMICA 80MM (DRIVER GENÉRICO + CORTE EXACTO)
+    // ----------------------------------------------------
+    function printThermal80mmHtml(innerHtml, docTitle = 'Ticket Sakura 80mm') {
+      // Eliminar iframe previo si quedó alguno
+      const oldFrame = document.getElementById('sakura-thermal-print-frame');
+      if (oldFrame) oldFrame.remove();
+
+      const iframe = document.createElement('iframe');
+      iframe.id = 'sakura-thermal-print-frame';
+      iframe.style.position = 'fixed';
+      iframe.style.right = '0';
+      iframe.style.bottom = '0';
+      iframe.style.width = '80mm';
+      iframe.style.height = '0';
+      iframe.style.border = '0';
+      iframe.style.opacity = '0';
+      iframe.style.pointerEvents = 'none';
+      document.body.appendChild(iframe);
+
+      const doc = iframe.contentWindow.document;
+      doc.open();
+      doc.write(`<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>${docTitle}</title>
+  <style id="thermal-page-style">
+    @page {
+      size: 80mm auto;
+      margin: 0mm;
+    }
+  </style>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    html, body {
+      width: 80mm;
+      height: auto !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #ffffff !important;
+      color: #000000 !important;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 11.5px;
+      line-height: 1.32;
+      font-weight: 600;
+      overflow: visible !important;
+    }
+    .ticket-80mm {
+      width: 72mm;
+      margin: 0 auto;
+      padding: 2mm 0 5mm 0;
+      color: #000000;
+      background: #ffffff;
+    }
+    .ticket-80mm * {
+      color: #000000 !important;
+      background: transparent !important;
+      border-color: #000000 !important;
+      box-shadow: none !important;
+    }
+    .ticket-80mm .hidden { display: none !important; }
+    .ticket-80mm .text-center { text-align: center; }
+    .ticket-80mm .text-right { text-align: right; }
+    .ticket-80mm .uppercase { text-transform: uppercase; }
+    .ticket-80mm .font-bold, .ticket-80mm .font-extrabold, .ticket-80mm strong { font-weight: 700; }
+    .ticket-80mm .flex { display: flex; }
+    .ticket-80mm .justify-between { justify-content: space-between; align-items: baseline; gap: 6px; }
+    .ticket-80mm .border-b { border-bottom: 1px dashed #000 !important; padding-bottom: 5px; margin-bottom: 6px; }
+    .ticket-80mm .border-t { border-top: 1px dashed #000 !important; padding-top: 5px; margin-top: 6px; }
+    .ticket-80mm .space-y-3 > * + * { margin-top: 7px; }
+    .ticket-80mm .space-y-2\\.5 > * + * { margin-top: 6px; }
+    .ticket-80mm .space-y-1\\.5 > * + * { margin-top: 4px; }
+    .ticket-80mm .space-y-1 > * + * { margin-top: 3px; }
+    .ticket-80mm h2 { font-size: 15px; margin: 0 0 2px 0; letter-spacing: 0.06em; }
+    .ticket-80mm p { margin: 1px 0; }
+    .ticket-80mm .text-sm { font-size: 13px; }
+    .ticket-80mm .text-xs { font-size: 11px; }
+    .ticket-80mm .text-\\[11px\\] { font-size: 10.5px; }
+    .ticket-80mm .text-\\[10px\\] { font-size: 10px; }
+    .ticket-80mm .text-\\[9px\\] { font-size: 9.5px; }
+    .cut-footer {
+      margin-top: 7px;
+      padding-top: 5px;
+      border-top: 1px dashed #000;
+      text-align: center;
+      font-size: 10px;
+    }
+    .cut-feed {
+      height: 5mm;
+      line-height: 5mm;
+      text-align: center;
+      font-size: 6px;
+      color: #ffffff !important;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="ticket-80mm" id="thermal-root">
+    ${innerHtml}
+    <div class="cut-footer">¡Gracias por tu preferencia!<br>SAKURA Showroom &amp; Cafetería</div>
+    <div class="cut-feed">.</div>
+  </div>
+</body>
+</html>`);
+      doc.close();
+
+      // Medir la altura exacta del ticket en mm para fijar @page { size: 80mm Xmm }
+      // Esto evita que el driver genérico jale todo el rollo y dispara el corte justo al final.
+      setTimeout(() => {
+        try {
+          const root = doc.getElementById('thermal-root');
+          const heightPx = root ? Math.ceil(root.getBoundingClientRect().height) : 260;
+          const heightMm = Math.max(45, Math.ceil((heightPx * 25.4) / 96) + 4);
+          const pageStyle = doc.getElementById('thermal-page-style');
+          if (pageStyle) {
+            pageStyle.textContent = `@page { size: 80mm ${heightMm}mm; margin: 0mm; }`;
+          }
+          iframe.contentWindow.focus();
+          iframe.contentWindow.print();
+        } catch (err) {
+          showToast('No se pudo abrir el diálogo de impresión 80mm', '⚠️');
+        } finally {
+          setTimeout(() => {
+            if (iframe && iframe.parentNode) iframe.remove();
+          }, 1500);
+        }
+      }, 120);
+    }
+
     function printTicketContainer(elementId) {
-      document.querySelectorAll('.print-active').forEach(el => el.classList.remove('print-active'));
       const target = document.getElementById(elementId);
-      if (target) {
-        target.classList.add('print-active');
-        window.print();
-        setTimeout(() => target.classList.remove('print-active'), 500);
-      }
+      if (!target) return;
+      // Clonar y eliminar nodos ocultos para que no agreguen altura fantasma
+      const clone = target.cloneNode(true);
+      clone.querySelectorAll('.hidden').forEach(el => el.remove());
+      printThermal80mmHtml(clone.innerHTML, 'Ticket Sakura 80mm');
+    }
+
+    function printCashCloseout80mm() {
+      let cafe = 0, show = 0, cash = 0, card = 0, tr = 0;
+      transactions.forEach(t => {
+        cafe += t.cafeTotal;
+        show += t.showroomTotal;
+        if (t.method === 'Efectivo') cash += t.total;
+        else if (t.method === 'Tarjeta') card += t.total;
+        else tr += t.total;
+      });
+      const expectedCash = INITIAL_DRAWER_FUND + cash;
+      const countedVal = document.getElementById('corte-counted-cash')?.value;
+      const diffText = document.getElementById('corte-difference-amount')?.textContent || 'Pendiente';
+      const notes = (document.getElementById('corte-notes')?.value || '').trim();
+
+      const html = `
+        <div class="text-center border-b">
+          <h2 class="font-bold uppercase">SAKURA</h2>
+          <p class="text-xs font-bold uppercase">CORTE DE CAJA DIARIO</p>
+          <p class="text-[10px]">${formatNow()}</p>
+          <p class="text-[10px]">Transacciones: ${transactions.length}</p>
+        </div>
+        <div class="space-y-1 border-b text-xs">
+          <div class="flex justify-between"><span>Fondo Inicial:</span><span>$${INITIAL_DRAWER_FUND.toFixed(2)}</span></div>
+          <div class="flex justify-between"><span>Ventas Cafetería:</span><span>$${cafe.toFixed(2)}</span></div>
+          <div class="flex justify-between"><span>Ventas Showroom:</span><span>$${show.toFixed(2)}</span></div>
+          <div class="flex justify-between font-bold text-sm border-t"><span>TOTAL TURNO:</span><span>$${(cafe + show).toFixed(2)}</span></div>
+        </div>
+        <div class="space-y-1 border-b text-xs">
+          <div class="font-bold uppercase text-[10px]">Desglose Métodos</div>
+          <div class="flex justify-between"><span>Efectivo:</span><span>$${cash.toFixed(2)}</span></div>
+          <div class="flex justify-between"><span>Tarjeta:</span><span>$${card.toFixed(2)}</span></div>
+          <div class="flex justify-between"><span>SPEI / Transf.:</span><span>$${tr.toFixed(2)}</span></div>
+        </div>
+        <div class="space-y-1 text-xs">
+          <div class="font-bold uppercase text-[10px]">Arqueo Físico</div>
+          <div class="flex justify-between"><span>Esperado Cajón:</span><span>$${expectedCash.toFixed(2)}</span></div>
+          <div class="flex justify-between"><span>Contado Físico:</span><span>${countedVal ? '$' + Number(countedVal).toFixed(2) : 'No capturado'}</span></div>
+          <div class="flex justify-between font-bold"><span>Diferencia:</span><span>${diffText}</span></div>
+          ${notes ? `<p class="text-[10px] border-t">Nota: ${notes}</p>` : ''}
+        </div>
+      `;
+      printThermal80mmHtml(html, 'Corte de Caja Sakura 80mm');
     }
 
     function formatOfferBadge(offer) {
